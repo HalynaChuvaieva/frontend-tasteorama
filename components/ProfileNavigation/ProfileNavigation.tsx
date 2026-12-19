@@ -1,36 +1,26 @@
 'use client';
 
 import Link from 'next/link';
-
 import { usePathname } from 'next/navigation';
 import css from './ProfileNavigation.module.css';
 
 export default function ProfileNavigation() {
   const pathname = usePathname();
 
-  const isActive = (path: string) => pathname === path;
-
   return (
-    <nav className={css.navContainer}>
-      {' '}
+    <nav className={css.nav}>
       <Link
         href="/profile/own"
-        className={
-          css.link + ' ' + isActive('/profile/own') ? css.activeLink : ''
-        }
+        className={`${css.link} ${pathname === '/profile/own' ? css.active : ''}`}
       >
-        {' '}
-        My Recipes{' '}
-      </Link>{' '}
+        My Recipes
+      </Link>
       <Link
         href="/profile/favorites"
-        className={
-          css.link + ' ' + isActive('/profile/favorites') ? css.activeLink : ''
-        }
+        className={`${css.link} ${pathname === '/profile/favorites' ? css.active : ''}`}
       >
-        {' '}
-        Saved Recipes{' '}
-      </Link>{' '}
+        Saved Recipes
+      </Link>
     </nav>
   );
 }

@@ -1,21 +1,21 @@
-.navContainer {
-    display: flex;
-    align-items: center;
-    gap: 38px;
-
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 38px;            /* відступ між самими вкладками */
+  margin-bottom: 24px;  /* відступ від вкладок до списку рецептів */
 }
 
 .link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-family);
-    font-weight: 600;
-    font-size: 12px;
-    color: var(--black);
-    padding-block: 0px 4px;
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--black);
+  text-decoration: none;
+  padding-bottom: 6px;  /* відступ між текстом і підкресленням */
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
 }
 
-.activeLink {
-    border-bottom: 1px solid var(--black);
+.active {
+  border-bottom-color: var(--black);
 }
