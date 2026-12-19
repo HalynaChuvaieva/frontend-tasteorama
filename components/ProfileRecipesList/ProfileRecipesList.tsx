@@ -105,19 +105,11 @@ export default function ProfileRecipesList( {
 
     const cardVariant=recipeType==='own'? 'own' : 'favorite';
 
-    return (<> <div className= {
-            css.meta
-        }
-
-        > <span className= {
-            css.count
-        }
-
-        > {
-            totalRecipes
-        }
-
-        recipes</span> </div> {
+    return (<> <div className={css.meta}>
+  <span className={css.count}>
+    {totalRecipes} {totalRecipes === 1 ? 'recipe' : 'recipes'}
+  </span>
+</div>{
             recipes.length===0 ? (<p className= {
                     css.emptyText
                 }

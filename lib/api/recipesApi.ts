@@ -2,7 +2,7 @@ import { Recipe } from '@/types/recipe';
 import { nextServer } from './api';
 import { SearchFilters } from '@/types/filters';
 
-export interface FetchNotesResponse {
+export interface FetchRecipesResponse {
   page: number;
   perPage: number;
   recipes: Recipe[];
@@ -14,7 +14,7 @@ export async function fetchRecipes({
   keyword,
   category,
   ingredient,
-}: SearchFilters): Promise<FetchNotesResponse> {
+}: SearchFilters): Promise<FetchRecipesResponse> {
 
   const params = new URLSearchParams();
 
